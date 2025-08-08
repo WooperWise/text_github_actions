@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run flake8
+        run: flake8 test_lint.py --max-line-length=79 --statistics --count
+
+      - name: Run pylint
+        run: pylint test_lint.py || true  # оставляем true, чтобы показать все ошибки, но не падать на первой
+
+      - name: Run mypy
+        run: mypy test_lint.py --strict || true
+
+      - name: Run bandit
+        run: bandit -r . || true
+
+      - name: Run ruff
+        run: ruff check . || true
