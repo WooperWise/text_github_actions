@@ -24,13 +24,13 @@ jobs:
           pip install -r requirements.txt
 
       - name: Run flake8
-        run: flake8 test_lint.py --max-line-length=79 --statistics --count
+        run: flake8 test.py --max-line-length=79 --statistics --count
 
       - name: Run pylint
-        run: pylint test_lint.py || true  # оставляем true, чтобы показать все ошибки, но не падать на первой
+        run: pylint test.py || true  # оставляем true, чтобы показать все ошибки, но не падать на первой
 
       - name: Run mypy
-        run: mypy test_lint.py --strict || true
+        run: mypy test.py --strict || true
 
       - name: Run bandit
         run: bandit -r . || true
